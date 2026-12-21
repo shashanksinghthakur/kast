@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KAST Business growth board</title>
+<meta name="description" content="KAST Business growth board: the gap to 1,000 businesses, KAST against Slash for media buyers, and what buyers find in search. Built by Shashank Singh Thakur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kast.wolfitis.xyz/">
+<meta property="og:title" content="KAST Business growth board">
+<meta property="og:description" content="Hundreds of businesses live, 1,000 promised by 31 Dec. Where the next 1,000 come from.">
+<meta property="og:image" content="https://kast.wolfitis.xyz/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KAST Business growth board">
+<meta name="twitter:description" content="Hundreds of businesses live, 1,000 promised by 31 Dec. Where the next 1,000 come from.">
+<meta name="twitter:image" content="https://kast.wolfitis.xyz/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+ --silver:#d6d7d2;--silver2:#c4c5bf;--paper:rgba(255,255,255,.74);--paper-solid:#f6f6f3;
+ --ink:#141413;--ink2:#3d3d3a;--mute:#6b6b66;--faint:#9a9a94;--line:rgba(20,20,19,.1);
+ --bar:#161615;--bar2:#b3b4ae;--live:#e5484d;--lime:#cdf03c;
+ --serif:"Instrument Serif","Times New Roman",serif;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --iri:radial-gradient(90% 70% at 0% 0%,#ffb6ae 10%,transparent 60%),radial-gradient(90% 70% at 100% 0%,#ffe7a2 12%,transparent 62%),radial-gradient(90% 80% at 100% 100%,#a8e6b8 10%,transparent 62%),radial-gradient(90% 80% at 0% 100%,#9fc2ff 12%,transparent 62%),linear-gradient(135deg,#f5c0d0,#d9f0a0);
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--silver)}
+body{margin:0;color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip;min-height:100vh;position:relative}
+/* drifting light + grain */
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:
+ radial-gradient(40% 35% at 30% 30%,rgba(255,255,255,.75),transparent 70%),
+ radial-gradient(45% 40% at 75% 65%,rgba(255,255,255,.55),transparent 70%),
+ radial-gradient(60% 50% at 80% 10%,rgba(150,151,146,.35),transparent 70%),
+ linear-gradient(160deg,#dcddd8,#c3c4be);animation:drift 26s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.32;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(4%,-3%,0) scale(1.06)}}
+a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,18px)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+.mute{color:var(--mute)}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand b{font:400 38px/1 var(--serif);letter-spacing:-.02em}
+.livedot{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+.livedot i{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}
+.pill{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),background .2s}
+.pill:hover{background:#fff;transform:translateY(-1px)}
+.pill.dark{background:var(--ink);color:#f4f4f0;border-color:var(--ink);height:52px;padding:0 26px;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12)}
+.pill.dark:hover{background:#000}
+.pill svg{transition:transform .25s var(--ease)}.pill:hover svg{transform:translateX(3px)}
+
+/* hero: three columns */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding:18px 0 46px}
+@media(min-width:1080px){.hero{grid-template-columns:minmax(0,1fr) 360px minmax(0,.95fr);gap:44px;align-items:start}}
+.hero h1{margin:0;font:400 clamp(48px,6vw,78px)/.92 var(--serif);letter-spacing:-.03em}
+.hero .lede{margin:22px 0 28px;color:var(--ink2);font-size:18px;line-height:1.5;max-width:30ch}
+/* narrator */
+.agent{margin-top:34px;max-width:330px}
+.agent .who{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.face{width:48px;height:48px;border-radius:50%;background:var(--paper-solid);display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.08);font:400 24px/1 var(--serif)}
+.dots{display:inline-flex;gap:3px;margin-left:2px}.dots i{width:4px;height:4px;border-radius:50%;background:var(--faint);animation:blink 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.bubble{position:relative;margin-top:14px;padding:18px 20px;background:var(--paper-solid);border-radius:22px;font-size:17px;line-height:1.45;min-height:96px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.bubble::before{content:"";position:absolute;top:-7px;left:20px;width:14px;height:14px;background:var(--paper-solid);transform:rotate(45deg);border-radius:2px}
+.caret{display:inline-block;width:1.5px;height:1.05em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:car 1s steps(1) infinite}
+@keyframes car{50%{opacity:0}}
+
+/* device */
+.device{position:relative;border-radius:40px;padding:12px;background:var(--iri);background-size:140% 140%;animation:iri 14s ease-in-out infinite alternate;box-shadow:0 30px 60px -20px rgba(0,0,0,.3)}
+@keyframes iri{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.dhead{display:flex;align-items:center;gap:12px;padding:10px 12px 14px}
+.prog{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.65);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink);border-radius:4px}
+.count{font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.screen{background:var(--paper-solid);border-radius:30px;padding:22px 20px 18px;min-height:470px;display:flex;flex-direction:column;overflow:hidden}
+.slide{display:none;flex-direction:column;gap:12px;flex:1;animation:slin .5s var(--ease)}
+.slide.on{display:flex}
+@keyframes slin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide h3{margin:0;font:400 31px/1.02 var(--serif);letter-spacing:-.02em}
+.slide .sub{color:var(--mute);font-size:13.5px}
+.slide .tile{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.slide .big{font:400 58px/.95 var(--serif);letter-spacing:-.03em}
+.slide .big small{font:500 14px var(--sans);color:var(--mute);letter-spacing:0;margin-left:6px}
+.slide .mini svg{display:block;width:100%;height:96px}
+.slide .open{margin-top:auto;all:unset;cursor:pointer;align-self:flex-start;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#f4f4f0;display:inline-flex;gap:8px;align-items:center}
+.slide .open:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pips{display:flex;justify-content:center;gap:8px;padding-top:14px}
+.pips button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:rgba(20,20,19,.2);transition:width .3s var(--ease),background .3s}
+.pips button[aria-current=true]{width:22px;border-radius:5px;background:var(--ink)}
+
+/* stats column */
+.stat h4{margin:0 0 2px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.stat .bignum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stat .bignum b{font:400 64px/1 var(--serif);letter-spacing:-.035em}
+.stat .bignum span{color:var(--ink2);font-size:15px}
+.kv{margin-top:14px;display:grid;gap:7px;font-size:15px}
+.kv div{display:flex;justify-content:space-between;gap:10px}
+.kv b{font-weight:600}
+.stat+.stat{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.trend svg{display:block;width:100%;height:84px;margin-top:10px;overflow:visible}
+.trend .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:4px}
+
+/* sections */
+.h2{font:400 clamp(36px,4vw,52px)/1 var(--serif);letter-spacing:-.025em;margin:0 0 20px}
+.secs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.secs{grid-template-columns:repeat(3,minmax(0,1fr))}.card{order:1}.panel{order:2;grid-column:1/-1}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:28px;background:var(--paper);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .3s var(--ease),box-shadow .3s,background .3s;min-height:250px;position:relative;isolation:isolate}
+.card::before{content:"";position:absolute;inset:-1.5px;border-radius:29.5px;background:var(--iri);z-index:-1;opacity:0;transition:opacity .35s}
+.card::after{content:"";position:absolute;inset:0;border-radius:28px;background:var(--paper-solid);z-index:-1}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -18px rgba(0,0,0,.25)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.card[aria-expanded=true]::before{opacity:1;inset:-4px;border-radius:32px}
+.ctop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h3{margin:0;font:400 32px/1 var(--serif);letter-spacing:-.02em}
+.card .q{color:var(--mute);font-size:14px;margin-top:6px}
+.chev{width:38px;height:38px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform .35s var(--ease),background .2s,color .2s}
+.card[aria-expanded=true] .chev{transform:rotate(180deg);background:var(--ink);color:#fff}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+.hl b{display:block;font:400 48px/1 var(--serif);letter-spacing:-.03em}
+.hl span{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.panel.open{grid-template-rows:1fr}
+.panel>.in{overflow:hidden}
+.pbody{padding:4px 0 8px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .4s var(--ease)}
+.panel.open .pbody{opacity:1;transform:none;transition-delay:.15s}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(12,minmax(0,1fr))}.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}}
+.box{background:var(--paper-solid);border-radius:24px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.bh h4{margin:0;font-size:15px;font-weight:600}
+.qb{all:unset;cursor:pointer;font-size:12.5px;font-weight:500;color:var(--mute);padding:5px 11px;border-radius:999px;background:rgba(20,20,19,.05);white-space:nowrap;transition:background .2s,color .2s}
+.qb:hover,.qb:focus-visible{background:var(--ink);color:#fff}
+pre.src{display:none;margin:14px -22px -18px;padding:16px 22px;background:#1a1a19;color:#d7d8d1;border-radius:0 0 24px 24px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.box.open pre.src{display:block}
+.take{grid-column:1/-1;font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif);letter-spacing:-.015em;padding:10px 4px 6px;max-width:34ch}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:900px){.minis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.minis div{background:var(--paper-solid);border-radius:22px;padding:18px 20px}
+.minis b{display:block;font:400 46px/1 var(--serif);letter-spacing:-.03em}
+.minis span{display:block;color:var(--mute);font-size:13.5px;margin-top:6px}
+
+/* charts */
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;overflow:visible}
+.ax{font-size:11px;fill:var(--faint);font-family:var(--sans)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#f4f4f0;border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.45;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3}
+.key{display:flex;gap:16px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font-weight:500;color:var(--faint);text-align:right;padding:6px 8px;white-space:nowrap;font-size:12px}
+td{text-align:right;padding:9px 8px;white-space:nowrap;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.coh td{text-align:center;border:0;padding:7px 3px;border-radius:8px}
+.coh th{text-align:center}
+.coh td.n{color:var(--mute)}
+.addr{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(229,72,77,.12);color:#b4262b}
+.rows{display:grid;gap:13px}
+.row .lab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:6px}
+.row .lab span{color:var(--ink2)}
+.row .bar{height:8px;border-radius:5px;background:rgba(20,20,19,.08);overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:5px;background:var(--bar);width:0;transition:width .9s var(--ease)}
+.row.soft .bar i{background:var(--bar2)}
+
+/* essentials + levers */
+.block{padding:70px 0 0}
+.ess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;padding:28px;border-radius:28px;background:var(--paper);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8)}
+@media(min-width:900px){.ess{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ess b{display:block;font:400 54px/1 var(--serif);letter-spacing:-.035em}
+.ess span{display:block;color:var(--ink2);font-size:14px;margin-top:6px}
+.levers{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.levers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lever{background:var(--ink);color:#efefea;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:270px;position:relative;overflow:hidden}
+.lever .n{font:400 86px/.9 var(--serif);letter-spacing:-.04em}
+.lever h3{margin:0;font-size:18px;font-weight:600}
+.lever p{margin:0;color:#a9a9a3;font-size:14.5px}
+.lever .go{margin-top:auto;font-size:13.5px;font-weight:600;color:var(--lime)}
+.lever::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--iri);opacity:.22;filter:blur(30px)}
+details{margin-top:46px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:6px 0;list-style:none;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:18px}
+details[open] summary::before{content:"–"}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13.5px;display:grid;gap:6px}
+footer{padding:30px 0 110px;color:var(--mute);font-size:13px}
+.corner{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--ink);color:#f4f4f0;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.corner:hover{transform:translateY(-2px)}
+.corner .face{width:34px;height:34px;font-size:18px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* KAST additions */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.tl li{display:grid;grid-template-columns:64px 18px 1fr;gap:10px;align-items:start;padding:7px 0;font-size:14px}
+.tl li time{color:var(--mute);font-size:12.5px;padding-top:1px;white-space:nowrap}
+.tl li i{width:10px;height:10px;border-radius:50%;background:var(--ink);margin-top:5px;position:relative;justify-self:center}
+.tl li:not(:last-child) i::after{content:"";position:absolute;left:4px;top:12px;width:2px;height:28px;background:rgba(20,20,19,.12)}
+.tl li.next i{background:#fff;box-shadow:inset 0 0 0 2px var(--live)}
+.tl li.next span{color:#b4262b;font-weight:600}
+.tl li.key span{font-weight:600}
+.hire{display:grid;gap:12px}
+.hire div{display:grid;gap:3px;padding:12px 14px;border-radius:16px;background:#fff}
+.hire b{font-size:14.5px;font-weight:600}
+.hire span{color:var(--mute);font-size:13px}
+.hire .done{background:rgba(20,20,19,.05)}
+table.vs td,table.vs th{text-align:left;white-space:normal;vertical-align:top}
+table.vs td:first-child{color:var(--mute);width:28%}
+table.vs td{padding:10px 8px;line-height:1.4}
+table.vs td.w{font-weight:600}
+table.vs td.w::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1.5px var(--ink);margin-left:7px;vertical-align:1px}
+table.srp td,table.srp th{text-align:left}
+table.srp td:nth-child(3),table.srp td:nth-child(4),table.srp th:nth-child(3),table.srp th:nth-child(4){text-align:center}
+.yes{display:inline-block;min-width:28px;padding:2px 9px;border-radius:999px;background:var(--ink);color:#f4f4f0;font-size:12px;font-weight:600}
+.no{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(20,20,19,.16)}
+.part{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(20,20,19,.07);color:var(--mute);font-size:12px}
+.calc{display:flex;flex-direction:column;gap:14px}
+.cl{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.cl b{font:400 30px/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:rgba(20,20,19,.12);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:grab}
+input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.cres{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cres div{background:#fff;border-radius:16px;padding:14px}
+.cres span{display:block;color:var(--mute);font-size:12.5px}
+.cres b{display:block;font:400 34px/1.05 var(--serif);letter-spacing:-.02em;margin-top:4px}
+.cdiff{background:var(--ink);color:#f4f4f0;border-radius:16px;padding:14px 16px;font-size:14.5px}
+.cdiff b{font:400 30px/1 var(--serif);letter-spacing:-.02em;color:var(--lime);margin-right:4px}
+.cnote{margin:0;color:var(--mute);font-size:13px}
+.mini .ml{font:600 12px var(--sans);fill:var(--ink)}
+.mini .mm{font:500 11px var(--sans);fill:var(--mute)}
+@media(max-width:600px){.brand b{font-size:28px;white-space:nowrap}.livedot{white-space:nowrap;font-size:13px}.top .pill{display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+ <header class="top">
+  <div class="brand"><b>KAST Business</b><span class="livedot"><i></i>Growth board</span></div>
+  <a class="pill" href="https://portfolio.wolfitis.xyz" target="_blank" rel="noopener">My growth portfolio</a>
+ </header>
+
+ <section class="hero">
+  <div>
+   <h1>Hundreds live.<br>1,000 by 31 Dec.</h1>
+   <p class="lede">I read KAST Business's launch, its job posts, its biggest rival and what media buyers see when they search. Here's where the next 1,000 businesses come from.</p>
+   <a class="pill dark" href="#board">Open the board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <div class="agent" aria-live="polite">
+    <div class="who"><span class="face">S</span><span id="agState">Reading</span><span class="dots" id="agDots"><i></i><i></i><i></i></span></div>
+    <div class="bubble"><span id="agText"></span><span class="caret"></span></div>
+   </div>
+  </div>
+
+  <div>
+   <div class="device" id="device">
+    <div class="dhead"><div class="prog"><i id="prog"></i></div><span class="count" id="count">1 of 3</span></div>
+    <div class="screen">
+     <div class="slide on" data-sec="1">
+      <h3>Your fastest growers buy ads for a living</h3>
+      <div class="sub">KAST Business card volume, since leaving beta in August</div>
+      <div class="tile"><div class="big">10x<small>monthly card volume</small></div><div class="mini" id="m1"></div></div>
+      <div class="sub">Agencies, media buyers and ecommerce brands funding Meta, Google and TikTok. KAST's own job post says so.</div>
+      <button class="open" data-open="1">Open the gap</button>
+     </div>
+     <div class="slide" data-sec="2">
+      <h3>Slash closed the "no US company" gap in May</h3>
+      <div class="sub">The card media buyers already know</div>
+      <div class="tile"><div class="big">10,000+<small>businesses</small></div><div class="mini" id="m2"></div></div>
+      <div class="sub">KAST pays more back: up to 3% on ad spend against Slash's up to 2%. Hardly anyone knows it yet.</div>
+      <button class="open" data-open="2">Open the rival</button>
+     </div>
+     <div class="slide" data-sec="3">
+      <h3>Six searches a media buyer makes. kast.xyz shows up in none.</h3>
+      <div class="sub">Top results, 21 Dec 2026</div>
+      <div class="tile"><div class="big">0 of 6<small>for KAST</small></div><div class="mini" id="m3"></div></div>
+      <div class="sub">Slash shows up in 3. Wallester, WorldFirst and Airwallex own the rest.</div>
+      <button class="open" data-open="3">Open the search</button>
+     </div>
+    </div>
+    <div class="pips" id="pips" role="tablist" aria-label="Highlights"><button aria-current="true" aria-label="Gap highlight"></button><button aria-label="Rival highlight"></button><button aria-label="Search highlight"></button></div>
+   </div>
+  </div>
+
+  <div>
+   <div class="stat">
+    <h4>KAST Business</h4>
+    <div class="bignum"><b>100s</b><span>active businesses today</span></div>
+    <div class="kv"><div><span>Goal by 31 Dec</span><b>1,000 to 5,000</b></div><div><span>Card volume since August</span><b>10x</b></div><div><span>Cashback on ad spend</span><b>up to 3%</b></div><div><span>@KASTbusiness followers</span><b>1,561</b></div></div>
+   </div>
+   <div class="stat">
+    <h4>Slash</h4>
+    <div class="bignum"><b>10,000+</b><span>businesses</span></div>
+    <div class="kv"><div><span>Cashback paid out, to date</span><b>$50.3M</b></div><div><span>Cashback on cards</span><b>up to 2%</b></div><div><span>No US company needed since</span><b>May 2026</b></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="board">
+  <h2 class="h2">The board</h2>
+  <div class="secs">
+   <button class="card" id="k1" aria-expanded="false" aria-controls="p1">
+    <div class="ctop"><div><h3>The gap</h3><div class="q">How far is KAST Business from its own goal?</div></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="hl"><div><b>100s</b><span>live today</span></div><div><b>1,000+</b><span>goal by 31 Dec</span></div></div>
+   </button>
+   <div class="panel" id="p1" role="region" aria-labelledby="k1"><div class="in"><div class="pbody"><div class="pgrid">
+    <p class="take">The product works: card volume is up 10x since August. The business count is what's behind.</p>
+    <div class="box c12"><div class="bh"><h4>Active businesses: today against the goal</h4><button class="qb" aria-expanded="false">Source</button></div>
+     <div class="chart" id="c-gap"><svg role="img" aria-label="KAST Business has hundreds of active businesses against a goal of 1,000 to 5,000 by the end of 2026"></svg></div>
+     <pre class="src">Goal: "1,000 to 5,000 active businesses by the end of 2026" (KAST, Business launch, 1 Sep 2026)
+Today: "hundreds of active businesses run on KAST Business today" (KAST job post, Marketing Lead, Dec 2026)
+KAST hasn't published an exact count, so today is drawn as the 100 to 999 range.</pre></div>
+    <div class="box c7"><div class="bh"><h4>2026 so far</h4><button class="qb" aria-expanded="false">Source</button></div>
+     <ol class="tl" id="tl"></ol>
+     <pre class="src">KAST and Business Wire press releases, The Block, Stablecoin Insider, @cnrfitz and @SlaterHeil on X, KAST job posts.</pre></div>
+    <div class="box c5"><div class="bh"><h4>Who KAST Business is hiring for</h4><button class="qb" aria-expanded="false">Source</button></div>
+     <div class="rows" id="r-hire"></div>
+     <pre class="src">KAST job posts on web3.career, Dec 2026: Marketing Lead, KAST Business (first marketing hire, San Francisco); Account Executive, KAST Business (SF Bay Area).
+The Marketing Lead post names the fastest-growing customers and asks for "a network in performance marketing communities".</pre></div>
+   </div></div></div></div>
+
+   <button class="card" id="k2" aria-expanded="false" aria-controls="p2">
+    <div class="ctop"><div><h3>The rival</h3><div class="q">Why would a media buyer pick KAST over Slash?</div></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="hl"><div><b>3%</b><span>KAST, on ad spend</span></div><div><b>2%</b><span>Slash, on cards</span></div></div>
+   </button>
+   <div class="panel" id="p2" role="region" aria-labelledby="k2"><div class="in"><div class="pbody"><div class="pgrid">
+    <p class="take">KAST wins on cashback and on paying out in local currency. Slash wins on everything a buyer can see before signing up.</p>
+    <div class="box c7"><div class="bh"><h4>Side by side, for a media buyer</h4><button class="qb" aria-expanded="false">Source</button></div>
+     <div class="tw"><table class="vs" id="t-vs"><thead><tr><th></th><th>KAST Business</th><th>Slash</th></tr></thead><tbody></tbody></table></div>
+     <pre class="src">kast.xyz/business and @KASTbusiness on X (26 Nov and 1 Dec 2026); slash.com blog, /global and /globalcards pages; Slash press releases (Global Cards, May 2026; Meta Invoice Cashback, Mar 2026).
+"Up to" rates depend on plan, spend type and eligibility on both sides.</pre></div>
+    <div class="box c5 calc"><div class="bh"><h4>What one point is worth</h4></div>
+     <label class="cl" for="spend">Monthly ad spend <b id="spendv">$50K</b></label>
+     <input type="range" id="spend" min="5000" max="500000" step="5000" value="50000">
+     <div class="cres"><div><span>KAST, up to 3%</span><b id="ck">$18,000</b></div><div><span>Slash, up to 2%</span><b id="cs">$12,000</b></div></div>
+     <div class="cdiff"><b id="cd">$6,000</b> more a year on KAST</div>
+     <p class="cnote">This is the number a media buyer needs to see before signing up. Right now it only lives in two @KASTbusiness replies.</p>
+    </div>
+   </div></div></div></div>
+
+   <button class="card" id="k3" aria-expanded="false" aria-controls="p3">
+    <div class="ctop"><div><h3>The search</h3><div class="q">What does a media buyer find when they look for a card?</div></div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="hl"><div><b>0/6</b><span>searches show KAST</span></div><div><b>3/6</b><span>show Slash</span></div></div>
+   </button>
+   <div class="panel" id="p3" role="region" aria-labelledby="k3"><div class="in"><div class="pbody"><div class="pgrid">
+    <p class="take">Buyers who search get Slash's guides, Wallester's media-buying pages and WorldFirst's country guides. KAST isn't on the page.</p>
+    <div class="box c12"><div class="bh"><h4>Six searches, top results</h4><button class="qb" aria-expanded="false">Method</button></div>
+     <div class="tw"><table class="srp" id="t-srp"><thead><tr><th>Search</th><th>First result from</th><th>Slash</th><th>KAST</th></tr></thead><tbody></tbody></table></div>
+     <pre class="src">One search engine, top results, run 21 Dec 2026. A page counts if it's on the brand's own domain.
+"KAST" in the stablecoin search is a CFOtech news story, not a kast.xyz page.
+Rankings shift by country and by person, so read this as a snapshot.</pre></div>
+   </div></div></div></div>
+  </div>
+ </section>
+
+ <section class="block">
+  <h2 class="h2">Numbers that matter</h2>
+  <div class="ess">
+   <div><b>10x</b><span>card volume since August</span></div>
+   <div><b>100s</b><span>active businesses, against 1,000+</span></div>
+   <div><b>3%</b><span>uncapped cashback on ad spend</span></div>
+   <div><b>0 of 6</b><span>buyer searches show kast.xyz</span></div>
+   <div><b>10,000+</b><span>businesses on Slash</span></div>
+   <div><b>$50.3M</b><span>cashback Slash has paid out</span></div>
+   <div><b>1,561</b><span>followers on @KASTbusiness</span></div>
+   <div><b>2 of 3</b><span>KAST customer stories are UAE agencies</span></div>
+  </div>
+ </section>
+
+ <section class="block">
+  <h2 class="h2">Where growth comes from</h2>
+  <div class="levers">
+   <div class="lever"><div class="n">6</div><h3>Own the cashback math</h3><p>One page per search buyers already make: Meta, Google, TikTok, and "no US company" for India, Nigeria, the Philippines, Brazil and the UAE. Every page leads with the calculator.</p><div class="go">Search pages that convert</div></div>
+   <div class="lever"><div class="n">2/3</div><h3>Turn agencies into a channel</h3><p>Mayor Digital and Proof of Pixel already run on KAST. Agencies sign up their clients' ad spend, so one agency can bring dozens of businesses. Pay them for it.</p><div class="go">Agency partner program</div></div>
+   <div class="lever"><div class="n">Feb</div><h3>Go where buyers meet</h3><p>Affiliate World Dubai is listed for 24 to 25 Feb 2027, plus the Telegram groups and Brazil, where @KASTbusiness already answers in Portuguese.</p><div class="go">Community and events engine</div></div>
+  </div>
+  <details><summary>Methods and sources</summary><ul>
+   <li>KAST Business: launch press (1 Sep 2026), kast.xyz/business, @KASTbusiness and @cnrfitz on X, and KAST's Marketing Lead job post for "hundreds of active businesses", card volume up 10x since August and performance marketers as the fastest-growing customers.</li>
+   <li>Slash: slash.com (10,000+ businesses, $50.3M cashback to date, up to 2% cashback), Global Cards launch (May 2026), Meta Invoice Cashback (Mar 2026).</li>
+   <li>Search: six buyer searches run on 21 Dec 2026. See the method note under "The search".</li>
+   <li>Nothing here is KAST's private data. Exact business counts, funnel and CAC would come from inside.</li>
+  </ul></details>
+ </section>
+
+ <footer>Built by Shashank Singh Thakur (<a href="https://x.com/wolfitis_">@wolfitis_</a>) from public data, 21 Dec 2026. Independent analysis, not affiliated with KAST.</footer>
+</div>
+
+<a class="corner" href="https://portfolio.wolfitis.xyz" target="_blank" rel="noopener"><span class="face">S</span>See my growth portfolio</a>
+
+<script>
+{
+const TL=[["9 Mar","Series A, $80M at a $600M valuation",""],["Aug","KAST Business leaves beta","key"],["Aug","Connor Fitzgerald joins as GM, US",""],["1 Sep","Public launch. Goal: 1,000 to 5,000 businesses by year end","key"],["26 Nov","Black Friday push: 3% uncapped on ad spend, onboarding by DM",""],["17 Dec","Slater Heil joins as Head of Growth","key"],["Dec","First KAST Business marketing role posted",""],["31 Dec","Goal date","next"]];
+const HIRE=[["Head of Growth","Filled 17 Dec: Slater Heil, who took ether.fi Cash to $1B annualized volume","done"],["Marketing Lead, KAST Business","The first marketing hire. San Francisco, events, product marketing, demand",""],["Account Executive, KAST Business","Founding sales hire, SF Bay Area, builds own pipeline",""]];
+const VS=[["Cashback","Up to 3% on ad spend, uncapped","Up to 2% on cards (5% on eligible AppLovin)",1],["No US company needed","Yes, from launch","Yes, since May 2026",0],["Pays out in","20+ currencies, incl. INR, NGN, PHP, BRL","USD by ACH, wire and SWIFT, plus USDC and USDT",1],["Businesses","Hundreds","10,000+",2],["Cashback paid, public","Not published","$50.3M to date",2],["Pages for media buyers","A nav link","Guides for Meta, Google, affiliates and agencies",2],["Getting started","DM on X, then onboarding by hand","Apply online in under 10 minutes",2]];
+const SRP=[["best card for ad spend","NerdWallet","4 pages",""],["best business bank account for affiliate marketers","Slash","3 pages",""],["stablecoin business account","Ramp","1 page","news only"],["virtual cards for media buyers","Wallester","",""],["USD business account without US company","Airwallex","",""],["card for Facebook ads, non-US business","WorldFirst","",""]];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NS="http://www.w3.org/2000/svg";
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const txt=(p,a,s)=>{const t=el("text",a,p);t.textContent=s;return t};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const growX=(r,x0,i)=>{if(reduce)return;r.style.transformOrigin=`${x0}px 0`;r.style.transformBox="view-box";r.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:900,delay:i*160,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"})};
+const growY=(r,y0,i)=>{if(reduce)return;r.style.transformOrigin=`0 ${y0}px`;r.style.transformBox="view-box";r.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:700,delay:i*90,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"})};
+
+/* the gap chart */
+function gap(anim){
+ const box=document.getElementById("c-gap"),svg=box.querySelector("svg");svg.innerHTML="";const W=box.clientWidth;if(!W)return;const H=170;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ const L=8,R=12,x=v=>L+(W-L-R)*v/5000,g=el("g",{},svg);
+ const defs=el("defs",{},svg),pt=el("pattern",{id:"hatch",width:8,height:8,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);el("rect",{width:8,height:8,fill:"rgba(20,20,19,.06)"},pt);el("line",{x1:0,y1:0,x2:0,y2:8,stroke:"rgba(20,20,19,.22)","stroke-width":2},pt);
+ [0,1000,2500,5000].forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:18,y2:H-30,stroke:"rgba(20,20,19,.08)"},g);txt(g,{x:x(t),y:H-10,"text-anchor":t===0?"start":t===5000?"end":"middle",class:"ax"},t.toLocaleString("en-US"))});
+ const a=el("rect",{x:x(100),y:40,width:x(999)-x(100),height:34,rx:8,fill:"var(--ink)"},g);
+ const b=el("rect",{x:x(1000),y:86,width:x(5000)-x(1000),height:34,rx:8,fill:"url(#hatch)",stroke:"rgba(20,20,19,.35)","stroke-dasharray":"4 4"},g);
+ if(anim){growX(a,x(100),0);growX(b,x(1000),1)}
+ txt(g,{x:x(100),y:32,"font-size":13,"font-weight":600,fill:"var(--ink)"},"Today: hundreds");
+ txt(g,{x:x(1000)+12,y:108,"font-size":13,"font-weight":600,fill:"var(--ink)"},"Goal by 31 Dec: 1,000 to 5,000");
+}
+document.getElementById("tl").innerHTML=TL.map(r=>`<li class="${r[2]}"><time>${esc(r[0])}</time><i></i><span>${esc(r[1])}</span></li>`).join("");
+document.getElementById("r-hire").innerHTML=`<div class="hire">${HIRE.map(r=>`<div class="${r[2]}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("")}</div>`;
+document.querySelector("#t-vs tbody").innerHTML=VS.map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[3]===1?"w":""}">${esc(r[1])}</td><td class="${r[3]===2?"w":""}">${esc(r[2])}</td></tr>`).join("");
+document.querySelector("#t-srp tbody").innerHTML=SRP.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]?`<span class="yes">${esc(r[2])}</span>`:'<span class="no" aria-label="none"></span>'}</td><td>${r[3]?`<span class="part">${esc(r[3])}</span>`:'<span class="no" aria-label="none"></span>'}</td></tr>`).join("");
+document.querySelectorAll(".qb").forEach(b=>b.addEventListener("click",()=>{const o=b.closest(".box").classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Hide":b.dataset.l||(b.dataset.l=b.textContent)}));
+document.querySelectorAll(".qb").forEach(b=>b.dataset.l=b.textContent);
+
+/* calculator */
+const sp=document.getElementById("spend"),fm=v=>"$"+Math.round(v).toLocaleString("en-US"),fk=v=>v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1e3)+"K";
+function calc(){const m=+sp.value;document.getElementById("spendv").textContent=fk(m);document.getElementById("ck").textContent=fm(m*12*.03);document.getElementById("cs").textContent=fm(m*12*.02);document.getElementById("cd").textContent=fm(m*12*.01)}
+sp.addEventListener("input",calc);calc();
+
+/* sections */
+const cards=[...document.querySelectorAll(".card")];
+const drawSec={1:a=>gap(a),2:()=>{},3:()=>{}};
+function openSec(n,scroll){
+ cards.forEach((c,i)=>{const on=i+1===n&&c.getAttribute("aria-expanded")!=="true";c.setAttribute("aria-expanded",on);const p=document.getElementById(c.getAttribute("aria-controls"));p.classList.toggle("open",on);if(on)drawSec[n](true)});
+ const p=document.getElementById("p"+n);
+ if(scroll&&p.classList.contains("open"))setTimeout(()=>{const r=p.getBoundingClientRect();if(r.top>innerHeight*.7||r.top<0)p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})},280);
+}
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+cards.forEach((c,i)=>{
+ c.addEventListener("click",()=>{if(Date.now()-(c._h||0)<1200)return;openSec(i+1,true)});
+ if(fine){let t;c.addEventListener("pointerenter",()=>{t=setTimeout(()=>{if(c.getAttribute("aria-expanded")!=="true"){c._h=Date.now();openSec(i+1,false)}},650)});c.addEventListener("pointerleave",()=>clearTimeout(t))}
+});
+document.querySelectorAll(".slide .open").forEach(b=>b.addEventListener("click",()=>{const n=+b.dataset.open;const c=cards[n-1];if(c.getAttribute("aria-expanded")!=="true")openSec(n,false);setTimeout(()=>document.getElementById("board").scrollIntoView({behavior:reduce?"auto":"smooth"}),50)}));
+
+/* device minis */
+function miniBars(id,items){const box=document.getElementById(id);box.innerHTML="";const W=box.clientWidth||280,H=96;const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,"aria-hidden":"true"},box);const max=Math.max(...items.map(r=>r[1])),n=items.length,gw=W/n,bw=Math.min(70,gw*.5);
+ items.forEach((r,i)=>{const h=Math.max(4,(H-36)*r[1]/max),x=i*gw+(gw-bw)/2;const b=el("rect",{x,y:H-18-h,width:bw,height:h,rx:8,fill:r[2]?"var(--bar)":"var(--bar2)"},svg);growY(b,H-18,i);txt(svg,{x:x+bw/2,y:H-22-h,"text-anchor":"middle",class:"ml"},r[3]);txt(svg,{x:x+bw/2,y:H-3,"text-anchor":"middle",class:"mm"},r[0])})}
+function miniDots(id){const box=document.getElementById(id);box.innerHTML="";const W=box.clientWidth||280,H=96;const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,"aria-hidden":"true"},box);
+ [["Slash",[1,1,1,0,0,0]],["KAST",[0,0,0,0,0,0]]].forEach((row,j)=>{const y=26+j*44;txt(svg,{x:0,y:y+5,class:"mm"},row[0]);const s=(W-56)/6;row[1].forEach((v,i)=>{const c=el("circle",{cx:56+s*i+s/2,cy:y,r:Math.min(13,s*.32),fill:v?"var(--bar)":"none",stroke:v?"none":"rgba(20,20,19,.25)","stroke-width":1.5},svg);if(!reduce)c.animate([{opacity:0,transform:"scale(.6)"},{opacity:1,transform:"scale(1)"}],{duration:400,delay:(j*6+i)*60,fill:"backwards"})})})}
+const minis=[()=>miniBars("m1",[["Aug",1,0,"1x"],["Dec",10,1,"10x"]]),()=>miniBars("m2",[["KAST",3,1,"3%"],["Slash",2,0,"2%"]]),()=>miniDots("m3")];
+
+const slides=[...document.querySelectorAll(".slide")],pips=[...document.querySelectorAll("#pips button")],prog=document.getElementById("prog"),count=document.getElementById("count");
+let cur=0,t0=performance.now(),paused=false,DUR=7000;
+function show(i){cur=(i+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle("on",k===cur));pips.forEach((p,k)=>p.setAttribute("aria-current",k===cur));count.textContent=`${cur+1} of ${slides.length}`;t0=performance.now();minis[cur]()}
+pips.forEach((p,k)=>p.addEventListener("click",()=>show(k)));
+const dev=document.getElementById("device");dev.addEventListener("pointerenter",()=>paused=true);dev.addEventListener("pointerleave",()=>{paused=false;t0=performance.now()-(parseFloat(prog.style.width)||0)/100*DUR});
+function tick(now){if(!paused){const f=Math.min(1,(now-t0)/DUR);prog.style.width=(f*100)+"%";if(f>=1&&!reduce)show(cur+1)}requestAnimationFrame(tick)}
+show(0);requestAnimationFrame(tick);
+
+/* narrator */
+const LINES=["Reading the KAST Business launch, job posts and replies.","Card volume is up 10x since August. Media buyers lead it.","Goal: 1,000 to 5,000 businesses by 31 Dec. Today: hundreds.","Slash dropped the US company rule in May. Your 3% beats its 2%.","Ran 6 searches a media buyer makes. kast.xyz showed up in none.","Done. Three levers below."];
+const agT=document.getElementById("agText"),agS=document.getElementById("agState"),agD=document.getElementById("agDots");
+async function narrate(){const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ if(reduce){agT.textContent=LINES[LINES.length-2];agS.textContent="Done";agD.style.display="none";return}
+ for(let k=0;;k=(k+1)%LINES.length){const s=LINES[k];agS.textContent=k===LINES.length-1?"Done":"Reading";agD.style.visibility=k===LINES.length-1?"hidden":"visible";agT.textContent="";for(let j=1;j<=s.length;j++){agT.textContent=s.slice(0,j);await sl(22+Math.random()*28)}await sl(k===LINES.length-1?4200:2600)}}
+narrate();
+
+const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{if(cards[0].getAttribute("aria-expanded")==="true")gap(false);minis[cur]()}));
+ro.observe(document.querySelector(".hero"));ro.observe(document.getElementById("board"));
+}
+</script>
+</body>
+</html>
